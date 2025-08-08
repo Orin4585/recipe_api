@@ -1,0 +1,209 @@
+For run project = npm run dev
+for test run command = npx mocha recipe.test.mjs
+
+
+
+Recipe & Auth API Tests
+MongoDB Connected
+req hitting :  {
+  username: 'testuser',
+  email: 'testuser@example.com',
+  password: 'password123'
+}
+
+----- User Registration Response -----
+Status: 201
+Headers: {
+  "x-powered-by": "Express",
+  "access-control-allow-origin": "*",
+  "content-type": "application/json; charset=utf-8",
+  "content-length": "42",
+  "etag": "W/\"2a-nMoFx54+czTntmSLXl3mqIsZV4A\"",
+  "date": "Tue, 05 Aug 2025 22:03:32 GMT",
+  "connection": "close"
+}
+Body: {
+  "message": "User registered successfully"
+}
+------------------------------
+
+    ✔ should register a new user (303ms)
+
+----- User Login Response -----
+Status: 200
+Headers: {
+  "x-powered-by": "Express",
+  "access-control-allow-origin": "*",
+  "content-type": "application/json; charset=utf-8",
+  "content-length": "245",
+  "etag": "W/\"f5-y+wsnaLbTEpGg7DDm/0/jh9NccM\"",
+  "date": "Tue, 05 Aug 2025 22:03:32 GMT",
+  "connection": "close"
+}
+Body: {
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4OTI3ZmI0ZDI0OTU1ZjIzNTYxZTM5NCIsImlhdCI6MTc1NDQzMTQxMiwiZXhwIjoxNzU0NDM1MDEyfQ.oFLVXJ32zppuRZMJc0AMdu9Lpx_UeECglEDamCyoK6c",
+  "user": {
+    "username": "testuser",
+    "email": "testuser@example.com"
+  }
+}
+------------------------------
+
+    ✔ should log in the user (156ms)
+📌 Received Request Body: {
+  name: 'Test Recipe',
+  ingredients: [ 'eggs', 'milk', 'flour' ],
+  instructions: 'Mix ingredients and cook on stove.',
+  cookingTime: 30,
+  difficulty: 'Easy'
+}
+
+----- Create Recipe Response -----
+Status: 201
+Headers: {
+  "x-powered-by": "Express",
+  "access-control-allow-origin": "*",
+  "content-type": "application/json; charset=utf-8",
+  "content-length": "317",
+  "etag": "W/\"13d-ZAxHATAGZahRZ4q05XvgV6gNNHo\"",
+  "date": "Tue, 05 Aug 2025 22:03:32 GMT",
+  "connection": "close"
+}
+Body: {
+  "message": "Recipe added successfully",
+  "recipe": {
+    "name": "Test Recipe",
+    "ingredients": [
+      "eggs",
+      "milk",
+      "flour"
+    ],
+    "instructions": "Mix ingredients and cook on stove.",
+    "cookingTime": 30,
+    "difficulty": "Easy",
+    "_id": "68927fb4d24955f23561e397",
+    "createdAt": "2025-08-05T22:03:32.395Z",
+    "updatedAt": "2025-08-05T22:03:32.395Z",
+    "__v": 0
+  }
+}
+------------------------------
+
+    ✔ should create a new recipe (65ms)
+
+----- Fetch All Recipes Response -----
+Status: 200
+Headers: {
+  "x-powered-by": "Express",
+  "access-control-allow-origin": "*",
+  "content-type": "application/json; charset=utf-8",
+  "content-length": "270",
+  "etag": "W/\"10e-VFvDtKuVZ8MIJeGiFe9NZzcB6M4\"",
+  "date": "Tue, 05 Aug 2025 22:03:32 GMT",
+  "connection": "close"
+}
+Body: [
+  {
+    "_id": "68927fb4d24955f23561e397",
+    "name": "Test Recipe",
+    "ingredients": [
+      "eggs",
+      "milk",
+      "flour"
+    ],
+    "instructions": "Mix ingredients and cook on stove.",
+    "cookingTime": 30,
+    "difficulty": "Easy",
+    "createdAt": "2025-08-05T22:03:32.395Z",
+    "updatedAt": "2025-08-05T22:03:32.395Z",
+    "__v": 0
+  }
+]
+------------------------------
+
+    ✔ should fetch all recipes (54ms)
+
+----- Fetch Single Recipe Response -----
+Status: 200
+Headers: {
+  "x-powered-by": "Express",
+  "access-control-allow-origin": "*",
+  "content-type": "application/json; charset=utf-8",
+  "content-length": "268",
+  "etag": "W/\"10c-0I4AJkg+HpbUg0t5coYANX0GN58\"",
+  "date": "Tue, 05 Aug 2025 22:03:32 GMT",
+  "connection": "close"
+}
+Body: {
+  "_id": "68927fb4d24955f23561e397",
+  "name": "Test Recipe",
+  "ingredients": [
+    "eggs",
+    "milk",
+    "flour"
+  ],
+  "instructions": "Mix ingredients and cook on stove.",
+  "cookingTime": 30,
+  "difficulty": "Easy",
+  "createdAt": "2025-08-05T22:03:32.395Z",
+  "updatedAt": "2025-08-05T22:03:32.395Z",
+  "__v": 0
+}
+------------------------------
+
+    ✔ should fetch a single recipe by ID (57ms)
+
+----- Update Recipe Response -----
+Status: 200
+Headers: {
+  "x-powered-by": "Express",
+  "access-control-allow-origin": "*",
+  "content-type": "application/json; charset=utf-8",
+  "content-length": "327",
+  "etag": "W/\"147-Vra7mVQCnsSLsL9H1LG1eOiq8do\"",
+  "date": "Tue, 05 Aug 2025 22:03:32 GMT",
+  "connection": "close"
+}
+Body: {
+  "message": "Recipe updated successfully",
+  "recipe": {
+    "_id": "68927fb4d24955f23561e397",
+    "name": "Updated Test Recipe",
+    "ingredients": [
+      "eggs",
+      "milk",
+      "flour"
+    ],
+    "instructions": "Mix ingredients and cook on stove.",
+    "cookingTime": 30,
+    "difficulty": "Easy",
+    "createdAt": "2025-08-05T22:03:32.395Z",
+    "updatedAt": "2025-08-05T22:03:32.569Z",
+    "__v": 0
+  }
+}
+------------------------------
+
+    ✔ should update a recipe (70ms)
+
+----- Delete Recipe Response -----
+Status: 200
+Headers: {
+  "x-powered-by": "Express",
+  "access-control-allow-origin": "*",
+  "content-type": "application/json; charset=utf-8",
+  "content-length": "41",
+  "etag": "W/\"29-KFG1c0e0/gh7dJWyle1YbvaYNGw\"",
+  "date": "Tue, 05 Aug 2025 22:03:32 GMT",
+  "connection": "close"
+}
+Body: {
+  "message": "Recipe deleted successfully"
+}
+------------------------------
+
+    ✔ should delete a recipe (60ms)
+
+
+  7 passing (3s)
+
